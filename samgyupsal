@@ -1,0 +1,94 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string package;
+    string again;
+    string ordered = "";
+    double total = 0;
+    double payment, change;
+
+cout << "============================\n";
+    
+cout << "=  Michael's   Samgyupsal  =\n";
+    
+cout << "============================\n\n";
+
+
+do {
+    cout << "\nSamgyupsal Packages for today:\n";
+    cout << "-------------------------\n";
+    cout << "1. Pork Package       - 1000\n";
+    cout << "2. Beef Package       - 1500\n";
+    cout << "3. Chicken Package    - 1200\n";
+    cout << "4. Seafood Package    - 1300\n";
+    cout << "5. All-in-One Package - 6000\n";
+    cout << "-------------------------\n";
+
+    cout << "Choose your Samgyupsal Package (1-5): ";
+    cin >> package;
+
+if (package == "1") {
+            total += 1000;
+            ordered += "Pork Package - 1000\n";
+} 
+else if (package == "2") {
+            total += 1500;
+            ordered += "Beef Package - 1500\n";
+} 
+else if (package == "3") {
+    total += 1200;
+    ordered += "Chicken Package - 1200\n";
+    
+} 
+else if (package == "4") {
+    total += 1300;
+    ordered += "Seafood Package - 1300\n";
+} 
+else if (package == "5") {
+    total += 6000;
+    ordered += "All-in-One Package - 6000\n";
+} 
+else {
+    cout << "Invalid choice! Please try again.\n";
+}
+
+    cout << "\nDo you want to order another package of Samgyupsal? (yes or no): ";
+    cin >> again;
+
+} while (again == "yes");
+
+    double tax = total * 0.12;
+    double totalPrice = total + tax;
+
+cout << "\n============================\n";
+cout << "You have ordered the following packages:\n";
+cout << "-----------------------------\n";
+cout << ordered;
+cout << "============================\n";
+
+    cout << "\n============================\n";
+    cout << "= Michael's Samgyupsal Customer Receipt\n";
+    cout << "============================\n";
+    cout << "Samgyupsal Price: " << total << endl;
+    cout << "Tax:              " << tax << endl;
+    cout << "Total Price:      " << totalPrice << endl;
+
+do {
+    cout << "Payment: ";
+    cin >> payment;
+
+if (payment < totalPrice) {
+    cout << "Insufficient payment. Please try again.\n";
+}
+
+} while (payment < totalPrice);
+    change = payment - totalPrice;
+    cout << "Your Change is:   " << change << endl;
+    cout << "============================\n";
+    cout << "Thank you for ordering with us!\n";
+    cout << "============================\n";
+
+    return 0;
+}
